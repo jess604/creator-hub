@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CreatorHub - Grow Your Audience</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#f0f4ff', 100: '#dbe4ff', 200: '#bac8ff', 300: '#91a7ff', 400: '#748ffc', 500: '#5c7cfa', 600: '#4c6ef5', 700: '#4263eb', 800: '#3b5bdb', 900: '#364fc7' },
+            surface: { 50: '#f8f9fa', 100: '#f1f3f5', 200: '#e9ecef', 300: '#dee2e6', 400: '#ced4da', 500: '#adb5bd', 600: '#868e96', 700: '#495057', 800: '#343a40', 900: '#212529' }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-surface-50 text-surface-900 antialiased">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar">
+    <div class="p-6 border-b border-surface-200">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-gradient-to-br from-brand-500 to-brand-700 rounded-xl flex items-center justify-center">
+          <i class="fa-solid fa-bolt text-white text-lg"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg leading-tight">CreatorHub</h1>
+          <p class="text-xs text-surface-500">Grow & Convert</p>
+        </div>
+      </div>
+    </div>
+    <nav class="p-4 flex flex-col gap-1">
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <i class="fa-solid fa-chart-line w-5 text-center"></i> Dashboard
+      </a>
+      <a href="#" class="nav-item" data-page="landing-pages">
+        <i class="fa-solid fa-file-lines w-5 text-center"></i> Landing Pages
+      </a>
+      <a href="#" class="nav-item" data-page="preview-engine">
+        <i class="fa-solid fa-wand-magic-sparkles w-5 text-center"></i> Preview Engine
+      </a>
+      <a href="#" class="nav-item" data-page="social-toolkit">
+        <i class="fa-solid fa-share-nodes w-5 text-center"></i> Social Toolkit
+      </a>
+      <a href="#" class="nav-item" data-page="analytics">
+        <i class="fa-solid fa-chart-bar w-5 text-center"></i> Analytics
+      </a>
+      <a href="#" class="nav-item" data-page="funnels">
+        <i class="fa-solid fa-filter w-5 text-center"></i> Series & Funnels
+      </a>
+      <a href="#" class="nav-item" data-page="collabs">
+        <i class="fa-solid fa-people-arrows w-5 text-center"></i> Collabs
+      </a>
+      <a href="#" class="nav-item" data-page="drops">
+        <i class="fa-solid fa-clock w-5 text-center"></i> Drops & Urgency
+      </a>
+    </nav>
+    <div class="mt-auto p-4 border-t border-surface-200">
+      <div class="flex items-center gap-3 px-3 py-2">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-pink-400 to-purple-500 flex items-center justify-center text-white font-bold text-sm">JD</div>
+        <div>
+          <p class="text-sm font-medium">Jane Doe</p>
+          <p class="text-xs text-surface-500">Pro Creator</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <button id="menu-toggle" class="p-2 rounded-lg hover:bg-surface-100">
+      <i class="fa-solid fa-bars text-xl"></i>
+    </button>
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 bg-gradient-to-br from-brand-500 to-brand-700 rounded-lg flex items-center justify-center">
+        <i class="fa-solid fa-bolt text-white text-sm"></i>
+      </div>
+      <span class="font-bold">CreatorHub</span>
+    </div>
+    <div class="w-8"></div>
+  </header>
+  <div id="overlay" class="overlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- DASHBOARD -->
+    <section id="page-dashboard" class="page active">
+      <div class="page-header">
+        <div>
+          <h2 class="text-2xl font-bold">Welcome back, Jane</h2>
+          <p class="text-surface-500 mt-1">Here's how your content is performing</p>
+        </div>
+        <button class="btn-primary"><i class="fa-solid fa-plus mr-2"></i>Create New</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="stat-card">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-surface-500 text-sm font-medium">Total Fans</span>
+            <div class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center"><i class="fa-solid fa-users text-brand-600"></i></div>
+          </div>
+          <p class="text-3xl font-bold">2,847</p>
+          <p class="text-sm text-emerald-600 mt-1"><i class="fa-solid fa-arrow-up text-xs"></i> +12.5% this month</p>
+        </div>
+        <div class="stat-card">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-surface-500 text-sm font-medium">Conversion Rate</span>
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center"><i class="fa-solid fa-arrow-trend-up text-emerald-600"></i></div>
+          </div>
+          <p class="text-3xl font-bold">8.3%</p>
+          <p class="text-sm text-emerald-600 mt-1"><i class="fa-solid fa-arrow-up text-xs"></i> +2.1% this month</p>
+        </div>
+        <div class="stat-card">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-surface-500 text-sm font-medium">Link Clicks</span>
+            <div class="w-10 h-10 rounded-xl bg-purple-50 flex items-center justify-center"><i class="fa-solid fa-arrow-pointer text-purple-600"></i></div>
+          </div>
+          <p class="text-3xl font-bold">34.2K</p>
+          <p class="text-sm text-emerald-600 mt-1"><i class="fa-solid fa-arrow-up text-xs"></i> +8.7% this month</p>
+        </div>
+        <div class="stat-card">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-surface-500 text-sm font-medium">Revenue</span>
+            <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center"><i class="fa-solid fa-dollar-sign text-amber-600"></i></div>
+          </div>
+          <p class="text-3xl font-bold">$14,290</p>
+          <p class="text-sm text-emerald-600 mt-1"><i class="fa-solid fa-arrow-up text-xs"></i> +18.3% this month</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="card lg:col-span-2">
+          <h3 class="font-semibold text-lg mb-4">Conversion Funnel</h3>
+          <div class="funnel-chart">
+            <div class="funnel-step">
+              <div class="funnel-bar" style="width:100%"><span>Social Views</span><strong>342K</strong></div>
+            </div>
+            <div class="funnel-step">
+              <div class="funnel-bar" style="width:72%"><span>Profile Visits</span><strong>246K</strong></div>
+            </div>
+            <div class="funnel-step">
+              <div class="funnel-bar" style="width:35%"><span>Link Clicks</span><strong>34.2K</strong></div>
+            </div>
+            <div class="funnel-step">
+              <div class="funnel-bar" style="width:12%"><span>Landing Page Views</span><strong>12.8K</strong></div>
+            </div>
+            <div class="funnel-step">
+              <div class="funnel-bar success" style="width:5%"><span>Subscribers</span><strong>2,847</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="font-semibold text-lg mb-4">AI Insights</h3>
+          <div class="flex flex-col gap-3">
+            <div class="insight-card">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-lightbulb text-emerald-600 text-sm"></i></div>
+                <div>
+                  <p class="text-sm font-medium">Behind-the-scenes clips convert <strong>2.3x</strong> more than polished content</p>
+                  <p class="text-xs text-surface-500 mt-1">Based on your last 30 days</p>
+                </div>
+              </div>
+            </div>
+            <div class="insight-card">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-brand-50 flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-clock text-brand-600 text-sm"></i></div>
+                <div>
+                  <p class="text-sm font-medium">Your best posting time is <strong>7-9 PM EST</strong> on weekdays</p>
+                  <p class="text-xs text-surface-500 mt-1">67% higher engagement</p>
+                </div>
+              </div>
+            </div>
+            <div class="insight-card">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-purple-50 flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-fire text-purple-600 text-sm"></i></div>
+                <div>
+                  <p class="text-sm font-medium">TikTok drives <strong>4.1x</strong> more subs than Instagram for you</p>
+                  <p class="text-xs text-surface-500 mt-1">Consider shifting focus</p>
+                </div>
+              </div>
+            </div>
+            <div class="insight-card">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-star text-amber-600 text-sm"></i></div>
+                <div>
+                  <p class="text-sm font-medium">Creators your size average <strong>11.2%</strong> conversion - you're at 8.3%</p>
+                  <p class="text-xs text-surface-500 mt-1">Room to improve</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANDING PAGES -->
+    <section id="page-landing-pages" class="page">
+      <div class="page-header">
+        <div>
+          <h2 class="text-2xl font-bold">Creator Landing Pages</h2>
+          <p class="text-surface-500 mt-1">High-converting pages that turn social traffic into fans</p>
+        </div>
+        <button class="btn-primary" onclick="openModal('landing-modal')"><i class="fa-solid fa-plus mr-2"></i>New Page</button>
+      </div>
+
+      <!-- Live Preview -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <div class="card">
+          <h3 class="font-semibold mb-4">Page Builder</h3>
+          <div class="space-y-4">
+            <div>
+              <label class="label">Headline</label>
+              <input type="text" class="input" id="lp-headline" value="Exclusive content you won't find anywhere else" oninput="updateLandingPreview()">
+            </div>
+            <div>
+              <label class="label">Value Proposition</label>
+              <textarea class="input" rows="2" id="lp-value" oninput="updateLandingPreview()">Daily behind-the-scenes, early access, and direct messages</textarea>
+            </div>
+            <div>
+              <label class="label">Theme</label>
+              <div class="flex gap-2">
+                <button class="theme-btn active" data-theme="dark" onclick="setTheme(this)"><span class="w-5 h-5 rounded-full bg-surface-900 border-2 border-surface-300"></span>Dark</button>
+                <button class="theme-btn" data-theme="gradient" onclick="setTheme(this)"><span class="w-5 h-5 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 border-2 border-surface-300"></span>Gradient</button>
+                <button class="theme-btn" data-theme="light" onclick="setTheme(this)"><span class="w-5 h-5 rounded-full bg-white border-2 border-surface-300"></span>Light</button>
+                <button class="theme-btn" data-theme="neon" onclick="setTheme(this)"><span class="w-5 h-5 rounded-full bg-gradient-to-br from-cyan-400 to-green-400 border-2 border-surface-300"></span>Neon</button>
+              </div>
+            </div>
+            <div>
+              <label class="label">Social Proof</label>
+              <div class="flex items-center gap-4">
+                <label class="toggle-label"><input type="checkbox" checked onchange="updateLandingPreview()"> Show fan count</label>
+                <label class="toggle-label"><input type="checkbox" checked onchange="updateLandingPreview()"> Show likes</label>
+                <label class="toggle-label"><input type="checkbox" onchange="updateLandingPreview()"> Show activity</label>
+              </div>
+            </div>
+            <div>
+              <label class="label">Auto-Preview Reel</label>
+              <p class="text-xs text-surface-500 mb-2">AI generates teaser reels from your best content</p>
+              <button class="btn-secondary"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Generate Preview Reel</button>
+            </div>
+          </div>
+        </div>
+        <div class="card bg-surface-900 p-0 overflow-hidden">
+          <div id="landing-preview" class="landing-preview theme-dark">
+            <div class="lp-avatar">
+              <div class="w-20 h-20 rounded-full bg-gradient-to-br from-pink-400 to-purple-500 flex items-center justify-center text-white text-2xl font-bold">JD</div>
+              <div class="lp-badge"><i class="fa-solid fa-check"></i></div>
+            </div>
+            <h3 class="lp-name">Jane Doe</h3>
+            <p class="lp-headline" id="lp-preview-headline">Exclusive content you won't find anywhere else</p>
+            <div class="lp-stats">
+              <div><strong>2.8K</strong><span>Fans</span></div>
+              <div><strong>42K</strong><span>Likes</span></div>
+              <div><strong>156</strong><span>Posts</span></div>
+            </div>
+            <div class="lp-preview-reel">
+              <div class="reel-placeholder">
+                <i class="fa-solid fa-play text-3xl text-white/80"></i>
+                <p class="text-white/60 text-sm mt-2">Auto-generated preview reel</p>
+              </div>
+            </div>
+            <p class="lp-value" id="lp-preview-value">Daily behind-the-scenes, early access, and direct messages</p>
+            <button class="lp-cta">Subscribe - $9.99/mo</button>
+            <p class="lp-guarantee">Cancel anytime - Instant access</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="font-semibold text-lg mb-4">Your Pages</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="card hover:shadow-lg transition-shadow cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <span class="badge badge-green">Active</span>
+            <button class="text-surface-400 hover:text-surface-600"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+          </div>
+          <h4 class="font-semibold">Main Landing Page</h4>
+          <p class="text-sm text-surface-500 mt-1">fanvue.com/janedoe</p>
+          <div class="flex items-center gap-4 mt-4 text-sm text-surface-600">
+            <span><i class="fa-solid fa-eye mr-1"></i>12.8K views</span>
+            <span><i class="fa-solid fa-arrow-trend-up mr-1"></i>8.3% conv</span>
+          </div>
+        </div>
+        <div class="card hover:shadow-lg transition-shadow cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <span class="badge badge-green">Active</span>
+            <button class="text-surface-400 hover:text-surface-600"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+          </div>
+          <h4 class="font-semibold">TikTok Campaign</h4>
+          <p class="text-sm text-surface-500 mt-1">fanvue.com/janedoe/tiktok</p>
+          <div class="flex items-center gap-4 mt-4 text-sm text-surface-600">
+            <span><i class="fa-solid fa-eye mr-1"></i>5.2K views</span>
+            <span><i class="fa-solid fa-arrow-trend-up mr-1"></i>11.7% conv</span>
+          </div>
+        </div>
+        <div class="card border-2 border-dashed border-surface-300 flex items-center justify-center min-h-[140px] hover:border-brand-400 transition-colors cursor-pointer group" onclick="openModal('landing-modal')">
+          <div class="text-center text-surface-400 group-hover:text-brand-600 transition-colors">
+            <i class="fa-solid fa-plus text-2xl mb-2"></i>
+            <p class="text-sm font-medium">Create New Page</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREVIEW ENGINE -->
+    <section id="page-preview-engine" class="page">
+      <div class="page-header">
+        <div>
+          <h2 class="text-2xl font-bold">Smart Preview Engine</h2>
+          <p class="text-surface-500 mt-1">AI-powered teasers that make fans click subscribe</p>
+        </div>
+        <button class="btn-primary"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Auto-Generate All</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <div class="card text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-purple-50 flex items-center justify-center mb-4"><i class="fa-solid fa-scissors text-purple-600 text-xl"></i></div>
+          <h4 class="font-semibold">Teaser Clips</h4>
+          <p class="text-sm text-surface-500 mt-2">Auto-cut the best 5-15 seconds from your content</p>
+        </div>
+        <div class="card text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-50 flex items-center justify-center mb-4"><i class="fa-solid fa-crop text-brand-600 text-xl"></i></div>
+          <h4 class="font-semibold">Cropped Highlights</h4>
+          <p class="text-sm text-surface-500 mt-2">Smart cropping that keeps the best parts visible</p>
+        </div>
+        <div class="card text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-pink-50 flex items-center justify-center mb-4"><i class="fa-solid fa-eye-slash text-pink-600 text-xl"></i></div>
+          <h4 class="font-semibold">Blur & Reveal</h4>
+          <p class="text-sm text-surface-500 mt-2">Blurred previews with strategic reveal moments</p>
+        </div>
+      </div>
+
+      <div class="card mb-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-semibold text-lg">Content Library</h3>
+          <div class="flex gap-2">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">Photos</button>
+            <button class="filter-btn">Videos</button>
+            <button class="filter-btn">No Preview</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          <div class="preview-item">
+            <div class="preview-thumb bg-gradient-to-br from-purple-300 to-pink-300">
+              <div class="preview-overlay">
+                <button class="btn-sm"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Generate</button>
+              </div>
+              <span class="preview-type"><i class="fa-solid fa-video"></i></span>
+            </div>
+            <p class="text-xs mt-2 font-medium truncate">Summer vlog part 3</p>
+            <p class="text-xs text-surface-500">No preview yet</p>
+          </div>
+          <div class="preview-item">
+            <div class="preview-thumb bg-gradient-to-br from-blue-300 to-cyan-300">
+              <div class="preview-overlay">
+                <button class="btn-sm"><i class="fa-solid fa-eye mr-1"></i>View</button>
+              </div>
+              <span class="preview-badge">AI Generated</span>
+              <span class="preview-type"><i class="fa-solid fa-image"></i></span>
+            </div>
+            <p class="text-xs mt-2 font-medium truncate">Beach photoshoot</p>
+            <p class="text-xs text-emerald-600">Teaser ready</p>
+          </div>
+          <div class="preview-item">
+            <div class="preview-thumb bg-gradient-to-br from-amber-300 to-orange-300">
+              <div class="preview-overlay">
+                <button class="btn-sm"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Generate</button>
+              </div>
+              <span class="preview-type"><i class="fa-solid fa-video"></i></span>
+            </div>
+            <p class="text-xs mt-2 font-medium truncate">Behind the scenes</p>
+            <p class="text-xs text-surface-500">No preview yet</p>
+          </div>
+          <div class="preview-item">
+            <div class="preview-thumb bg-gradient-to-br from-emerald-300 to-teal-300">
+              <div class="preview-overlay">
+                <button class="btn-sm"><i class="fa-solid fa-eye mr-1"></i>View</button>
+              </div>
+              <span class="preview-badge">AI Generated</span>
+              <span class="preview-type"><i class="fa-solid fa-video"></i></span>
+            </div>
+            <p class="text-xs mt-2 font-medium truncate">Cooking tutorial</p>
+            <p class="text-xs text-emerald-600">Blur preview ready</p>
+          </div>
+          <div class="preview-item">
+            <div class="preview-thumb bg-gradient-to-br from-rose-300 to-pink-300">
+              <div class="preview-overlay">
+                <button class="btn-sm"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Generate</button>
+              </div>
+              <span class="preview-type"><i class="fa-solid fa-image"></i></span>
+            </div>
+            <p class="text-xs mt-2 font-medium truncate">Workout routine</p>
+            <p class="text-xs text-surface-500">No preview yet</p>
+          </div>
+          <div class="preview-item">
+            <div class="preview-thumb bg-gradient-to-br from-violet-300 to-purple-300">
+              <div class="preview-overlay">
+                <button class="btn-sm"><i class="fa-solid fa-eye mr-1"></i>View</button>
+              </div>
+              <span class="preview-badge">AI Generated</span>
+              <span class="preview-type"><i class="fa-solid fa-image"></i></span>
+            </div>
+            <p class="text-xs mt-2 font-medium truncate">Travel diary</p>
+            <p class="text-xs text-emerald-600">Crop ready</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="font-semibold text-lg mb-2">AI Recommendations</h3>
+        <p class="text-sm text-surface-500 mb-4">Based on what converts best for your audience</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="insight-card">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-trophy text-emerald-600"></i></div>
+              <div>
+                <p class="text-sm font-medium">"Behind the scenes" content gets <strong>3.2x</strong> more clicks when teased with blur previews</p>
+                <button class="text-xs text-brand-600 font-medium mt-2 hover:underline">Apply to all BTS content <i class="fa-solid fa-arrow-right ml-1"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="insight-card">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-chart-simple text-brand-600"></i></div>
+              <div>
+                <p class="text-sm font-medium">Videos under 10 seconds convert best as teasers - trim "Summer vlog" to the <strong>0:42-0:51</strong> mark</p>
+                <button class="text-xs text-brand-600 font-medium mt-2 hover:underline">Auto-trim now <i class="fa-solid fa-arrow-right ml-1"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL TOOLKIT -->
+    <section id="page-social-toolkit" class="page">
+      <div class="page-header">
+        <div>
+          <h2 class="text-2xl font-bold">Social Posting Toolkit</h2>
+          <p class="text-surface-500 mt-1">Create viral content that converts in minutes</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <div class="card hover:shadow-lg transition-shadow cursor-pointer group">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-surface-900 flex items-center justify-center"><i class="fa-brands fa-tiktok text-white text-xl"></i></div>
+            <div>
+              <h4 class="font-semibold">TikTok Creator</h4>
+              <p class="text-xs text-surface-500">9:16 format, 15-60s</p>
+            </div>
+          </div>
+          <p class="text-sm text-surface-600 mb-4">Turn your content into TikTok-ready clips with hooks, captions, and trending audio suggestions.</p>
+          <button class="btn-primary w-full group-hover:bg-brand-700"><i class="fa-solid fa-plus mr-2"></i>Create TikTok</button>
+        </div>
+        <div class="card hover:shadow-lg transition-shadow cursor-pointer group">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-600 to-pink-500 flex items-center justify-center"><i class="fa-brands fa-instagram text-white text-xl"></i></div>
+            <div>
+              <h4 class="font-semibold">Instagram Reels</h4>
+              <p class="text-xs text-surface-500">9:16 format, 15-90s</p>
+            </div>
+          </div>
+          <p class="text-sm text-surface-600 mb-4">Optimized for Instagram's algorithm with hashtag suggestions and engagement hooks.</p>
+          <button class="btn-primary w-full group-hover:bg-brand-700"><i class="fa-solid fa-plus mr-2"></i>Create Reel</button>
+        </div>
+        <div class="card hover:shadow-lg transition-shadow cursor-pointer group">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-red-600 flex items-center justify-center"><i class="fa-brands fa-youtube text-white text-xl"></i></div>
+            <div>
+              <h4 class="font-semibold">YouTube Shorts</h4>
+              <p class="text-xs text-surface-500">9:16 format, up to 60s</p>
+            </div>
+          </div>
+          <p class="text-sm text-surface-600 mb-4">Create Shorts with end screens that drive to your profile link.</p>
+          <button class="btn-primary w-full group-hover:bg-brand-700"><i class="fa-solid fa-plus mr-2"></i>Create Short</button>
+        </div>
+      </div>
+
+      <div class="card mb-6">
+        <h3 class="font-semibold text-lg mb-4">Content Creator Studio</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div>
+            <div class="space-y-4">
+              <div>
+                <label class="label">Select Source Content</label>
+                <select class="input">
+                  <option>Summer vlog part 3 (Video, 4:23)</option>
+                  <option>Beach photoshoot (12 photos)</option>
+                  <option>Cooking tutorial (Video, 12:05)</option>
+                  <option>Behind the scenes (Video, 2:31)</option>
+                </select>
+              </div>
+              <div>
+                <label class="label">Platform</label>
+                <div class="flex gap-2">
+                  <button class="platform-btn active"><i class="fa-brands fa-tiktok mr-1"></i>TikTok</button>
+                  <button class="platform-btn"><i class="fa-brands fa-instagram mr-1"></i>IG Reels</button>
+                  <button class="platform-btn"><i class="fa-brands fa-youtube mr-1"></i>Shorts</button>
+                  <button class="platform-btn"><i class="fa-brands fa-x-twitter mr-1"></i>X</button>
+                </div>
+              </div>
+              <div>
+                <label class="label">Template</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="template-card active">
+                    <i class="fa-solid fa-bolt text-brand-600 mb-1"></i>
+                    <p class="text-xs font-medium">Hook & Tease</p>
+                    <p class="text-xs text-surface-500">Best for curiosity</p>
+                  </div>
+                  <div class="template-card">
+                    <i class="fa-solid fa-masks-theater text-purple-600 mb-1"></i>
+                    <p class="text-xs font-medium">Before & After</p>
+                    <p class="text-xs text-surface-500">Best for reveals</p>
+                  </div>
+                  <div class="template-card">
+                    <i class="fa-solid fa-list-ol text-emerald-600 mb-1"></i>
+                    <p class="text-xs font-medium">Listicle</p>
+                    <p class="text-xs text-surface-500">Best for tips</p>
+                  </div>
+                  <div class="template-card">
+                    <i class="fa-solid fa-comment-dots text-pink-600 mb-1"></i>
+                    <p class="text-xs font-medium">Storytelling</p>
+                    <p class="text-xs text-surface-500">Best for engagement</p>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <label class="label">AI-Generated Hook</label>
+                <div class="p-3 bg-surface-50 rounded-xl border border-surface-200 text-sm">
+                  <p class="italic text-surface-700">"Nobody talks about this part of being a creator..."</p>
+                  <div class="flex gap-2 mt-2">
+                    <button class="text-xs text-brand-600 font-medium hover:underline"><i class="fa-solid fa-rotate mr-1"></i>Regenerate</button>
+                    <button class="text-xs text-brand-600 font-medium hover:underline"><i class="fa-solid fa-copy mr-1"></i>Copy</button>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <label class="toggle-label"><input type="checkbox" checked> Auto subtitles</label>
+                <label class="toggle-label"><input type="checkbox" checked> Watermark</label>
+                <label class="toggle-label"><input type="checkbox"> Branding overlay</label>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="phone-preview">
+              <div class="phone-frame">
+                <div class="phone-notch"></div>
+                <div class="phone-screen bg-gradient-to-br from-surface-800 to-surface-900 flex items-center justify-center">
+                  <div class="text-center text-white/60">
+                    <i class="fa-solid fa-play-circle text-5xl mb-3"></i>
+                    <p class="text-sm">Preview will appear here</p>
+                    <p class="text-xs mt-1">Select content to get started</p>
+                  </div>
+                </div>
+                <div class="phone-bottom">
+                  <div class="flex justify-between items-center px-4">
+                    <button class="btn-sm bg-white text-surface-900"><i class="fa-solid fa-download mr-1"></i>Export</button>
+                    <button class="btn-sm bg-brand-600 text-white"><i class="fa-solid fa-share mr-1"></i>Post</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section id="page-analytics" class="page">
+      <div class="page-header">
+        <div>
+          <h2 class="text-2xl font-bold">Conversion Analytics</h2>
+          <p class="text-surface-500 mt-1">Know exactly what drives subscriptions</p>
+        </div>
+        <div class="flex gap-2">
+          <select class="input w-auto">
+            <option>Last 30 days</option>
+            <option>Last 7 days</option>
+            <option>Last 90 days</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="stat-card">
+          <span class="text-surface-500 text-sm font-medium">Social Clicks</span>
+          <p class="text-3xl font-bold mt-2">34,218</p>
+          <div class="mini-chart mt-3">
+            <div class="mini-bar" style="height:40%"></div><div class="mini-bar" style="height:55%"></div><div class="mini-bar" style="height:45%"></div><div class="mini-bar" style="height:70%"></div><div class="mini-bar" style="height:60%"></div><div class="mini-bar" style="height:85%"></div><div class="mini-bar" style="height:100%"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="text-surface-500 text-sm font-medium">Page Views</span>
+          <p class="text-3xl font-bold mt-2">12,847</p>
+          <div class="mini-chart mt-3">
+            <div class="mini-bar" style="height:60%"></div><div class="mini-bar" style="height:45%"></div><div class="mini-bar" style="height:75%"></div><div class="mini-bar" style="height:55%"></div><div class="mini-bar" style="height:80%"></div><div class="mini-bar" style="height:70%"></div><div class="mini-bar" style="height:90%"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="text-surface-500 text-sm font-medium">New Subscribers</span>
+          <p class="text-3xl font-bold mt-2">347</p>
+          <div class="mini-chart mt-3">
+            <div class="mini-bar bg-emerald-400" style="height:30%"></div><div class="mini-bar bg-emerald-400" style="height:50%"></div><div class="mini-bar bg-emerald-400" style="height:40%"></div><div class="mini-bar bg-emerald-400" style="height:65%"></div><div class="mini-bar bg-emerald-400" style="height:75%"></div><div class="mini-bar bg-emerald-400" style="height:60%"></div><div class="mini-bar bg-emerald-400" style="height:95%"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="text-surface-500 text-sm font-medium">Avg. Conv. Rate</span>
+          <p class="text-3xl font-bold mt-2">8.3%</p>
+          <div class="mini-chart mt-3">
+            <div class="mini-bar bg-brand-400" style="height:50%"></div><div class="mini-bar bg-brand-400" style="height:55%"></div><div class="mini-bar bg-brand-400" style="height:60%"></div><div class="mini-bar bg-brand-400" style="height:58%"></div><div class="mini-bar bg-brand-400" style="height:70%"></div><div class="mini-bar bg-brand-400" style="height:75%"></div><div class="mini-bar bg-brand-400" style="height:83%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div class="card">
+          <h3 class="font-semibold text-lg mb-4">Platform Performance</h3>
+          <div class="space-y-4">
+            <div class="platform-row">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-surface-900 flex items-center justify-center"><i class="fa-brands fa-tiktok text-white"></i></div>
+                <div>
+                  <p class="font-medium">TikTok</p>
+                  <p class="text-xs text-surface-500">18.2K clicks</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-emerald-600">12.4%</p>
+                <p class="text-xs text-surface-500">conversion</p>
+              </div>
+              <div class="w-full col-span-2 mt-2">
+                <div class="progress-bar"><div class="progress-fill bg-surface-800" style="width:75%"></div></div>
+              </div>
+            </div>
+            <div class="platform-row">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 to-pink-500 flex items-center justify-center"><i class="fa-brands fa-instagram text-white"></i></div>
+                <div>
+                  <p class="font-medium">Instagram</p>
+                  <p class="text-xs text-surface-500">9.8K clicks</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-amber-600">5.7%</p>
+                <p class="text-xs text-surface-500">conversion</p>
+              </div>
+              <div class="w-full col-span-2 mt-2">
+                <div class="progress-bar"><div class="progress-fill bg-gradient-to-r from-purple-500 to-pink-500" style="width:45%"></div></div>
+              </div>
+            </div>
+            <div class="platform-row">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-500 flex items-center justify-center"><i class="fa-brands fa-x-twitter text-white"></i></div>
+                <div>
+                  <p class="font-medium">X / Twitter</p>
+                  <p class="text-xs text-surface-500">4.1K clicks</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-amber-600">4.2%</p>
+                <p class="text-xs text-surface-500">conversion</p>
+              </div>
+              <div class="w-full col-span-2 mt-2">
+                <div class="progress-bar"><div class="progress-fill bg-blue-500" style="width:30%"></div></div>
+              </div>
+            </div>
+            <div class="platform-row">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center"><i class="fa-brands fa-youtube text-white"></i></div>
+                <div>
+                  <p class="font-medium">YouTube</p>
+                  <p class="text-xs text-surface-500">2.1K clicks</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-emerald-600">9.1%</p>
+                <p class="text-xs text-surface-500">conversion</p>
+              </div>
+              <div class="w-full col-span-2 mt-2">
+                <div class="progress-bar"><div class="progress-fill bg-red-500" style="width:55%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="font-semibold text-lg mb-4">Content Type Performance</h3>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-3 bg-surface-50 rounded-xl">
+              <div class="flex items-center gap-3">
+                <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                <span class="text-sm font-medium">Behind-the-scenes</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <span class="text-sm font-bold">14.2%</span>
+                <span class="text-xs text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">Best</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-surface-50 rounded-xl">
+              <div class="flex items-center gap-3">
+                <div class="w-3 h-3 rounded-full bg-brand-500"></div>
+                <span class="text-sm font-medium">Tutorials</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <span class="text-sm font-bold">10.8%</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-surface-50 rounded-xl">
+              <div class="flex items-center gap-3">
+                <div class="w-3 h-3 rounded-full bg-purple-500"></div>
+                <span class="text-sm font-medium">Day-in-the-life</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <span class="text-sm font-bold">8.9%</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-surface-50 rounded-xl">
+              <div class="flex items-center gap-3">
+                <div class="w-3 h-3 rounded-full bg-amber-500"></div>
+                <span class="text-sm font-medium">Q&A / Interactive</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <span class="text-sm font-bold">7.4%</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-surface-50 rounded-xl">
+              <div class="flex items-center gap-3">
+                <div class="w-3 h-3 rounded-full bg-pink-500"></div>
+                <span class="text-sm font-medium">Polished / edited</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <span class="text-sm font-bold">4.1%</span>
+                <span class="text-xs text-red-600 bg-red-50 px-2 py-1 rounded-full">Lowest</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="font-semibold text-lg mb-2">AI Suggestions</h3>
+        <p class="text-sm text-surface-500 mb-4">Personalized recommendations based on your data</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
+            <div class="flex items-center gap-2 mb-2">
+              <i class="fa-solid fa-arrow-trend-up text-emerald-600"></i>
+              <span class="text-sm font-semibold text-emerald-800">Double Down</span>
+            </div>
+            <p class="text-sm text-emerald-700">Your behind-the-scenes clips convert <strong>2.3x</strong> more than polished content. Post more like this.</p>
+          </div>
+          <div class="p-4 bg-brand-50 rounded-xl border border-brand-100">
+            <div class="flex items-center gap-2 mb-2">
+              <i class="fa-solid fa-clock text-brand-600"></i>
+              <span class="text-sm font-semibold text-brand-800">Timing</span>
+            </div>
+            <p class="text-sm text-brand-700">Posts between <strong>7-9 PM EST</strong> on weekdays get 67% more engagement. Shift your schedule.</p>
+          </div>
+          <div class="p-4 bg-purple-50 rounded-xl border border-purple-100">
+            <div class="flex items-center gap-2 mb-2">
+              <i class="fa-solid fa-bullseye text-purple-600"></i>
+              <span class="text-sm font-semibold text-purple-800">Platform Focus</span>
+            </div>
+            <p class="text-sm text-purple-700">TikTok drives <strong>4.1x</strong> more subs than Instagram. Consider shifting ad spend.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUNNELS -->
+    <section id="page-funnels" class="page">
+      <div class="page-header">
+        <div>
+          <h2 class="text-2xl font-bold">Series & Funnel Builder</h2>
+          <p class="text-surface-500 mt-1">Turn random posts into intentional conversion funnels</p>
+        </div>
+        <button class="btn-primary" onclick="openModal('funnel-modal')"><i class="fa-solid fa-plus mr-2"></i>New Funnel</button>
+      </div>
+
+      <div class="card mb-6">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h3 class="font-semibold text-lg">Active Funnels</h3>
+            <p class="text-sm text-surface-500">Content journeys driving subscriptions</p>
+          </div>
+        </div>
+
+        <div class="funnel-builder mb-6">
+          <div class="funnel-header">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white font-bold">#1</div>
+              <div>
+                <h4 class="font-semibold">Summer Series Launch</h4>
+                <p class="text-sm text-surface-500">3 steps - 847 people in funnel</p>
+              </div>
+            </div>
+            <span class="badge badge-green">Active</span>
+          </div>
+          <div class="funnel-steps">
+            <div class="funnel-step-card">
+              <div class="step-number">1</div>
+              <div class="step-platform"><i class="fa-brands fa-tiktok"></i></div>
+              <div class="step-content">
+                <h5 class="text-sm font-semibold">Hook Video</h5>
+                <p class="text-xs text-surface-500">15s teaser clip</p>
+                <div class="flex items-center gap-3 mt-2 text-xs">
+                  <span class="text-surface-600"><i class="fa-solid fa-eye mr-1"></i>24.5K views</span>
+                  <span class="text-emerald-600"><i class="fa-solid fa-arrow-right mr-1"></i>68% proceed</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-connector"><i class="fa-solid fa-arrow-right text-surface-300"></i></div>
+            <div class="funnel-step-card">
+              <div class="step-number">2</div>
+              <div class="step-platform"><i class="fa-brands fa-instagram"></i></div>
+              <div class="step-content">
+                <h5 class="text-sm font-semibold">Extended Preview</h5>
+                <p class="text-xs text-surface-500">60s behind-the-scenes</p>
+                <div class="flex items-center gap-3 mt-2 text-xs">
+                  <span class="text-surface-600"><i class="fa-solid fa-eye mr-1"></i>16.7K views</span>
+                  <span class="text-emerald-600"><i class="fa-solid fa-arrow-right mr-1"></i>42% proceed</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-connector"><i class="fa-solid fa-arrow-right text-surface-300"></i></div>
+            <div class="funnel-step-card highlight">
+              <div class="step-number">3</div>
+              <div class="step-platform"><i class="fa-solid fa-star text-amber-500"></i></div>
+              <div class="step-content">
+                <h5 class="text-sm font-semibold">Full Version (Exclusive)</h5>
+                <p class="text-xs text-surface-500">Full 12min video on CreatorHub</p>
+                <div class="flex items-center gap-3 mt-2 text-xs">
+                  <span class="text-surface-600"><i class="fa-solid fa-users mr-1"></i>847 subs</span>
+                  <span class="text-emerald-600"><i class="fa-solid fa-dollar-sign mr-1"></i>$8,470 rev</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="funnel-builder">
+          <div class="funnel-header">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-purple-600 flex items-center justify-center text-white font-bold">#2</div>
+              <div>
+                <h4 class="font-semibold">Cooking Masterclass</h4>
+                <p class="text-sm text-surface-500">4 steps - 312 people in funnel</p>
+              </div>
+            </div>
+            <span class="badge badge-amber">Draft</span>
+          </div>
+          <div class="funnel-steps">
+            <div class="funnel-step-card">
+              <div class="step-number">1</div>
+              <div class="step-platform"><i class="fa-brands fa-tiktok"></i></div>
+              <div class="step-content">
+                <h5 class="text-sm font-semibold">Recipe Teaser</h5>
+                <p class="text-xs text-surface-500">Quick recipe hook</p>
+              </div>
+            </div>
+            <div class="step-connector"><i class="fa-solid fa-arrow-right text-surface-300"></i></div>
+            <div class="funnel-step-card">
+              <div class="step-number">2</div>
+              <div class="step-platform"><i class="fa-brands fa-youtube"></i></div>
+              <div class="step-content">
+                <h5 class="text-sm font-semibold">Full Recipe (Free)</h5>
+                <p class="text-xs text-surface-500">YouTube tutorial</p>
+              </div>
+            </div>
+            <div class="step-connector"><i class="fa-solid fa-arrow-right text-surface-300"></i></div>
+            <div class="funnel-step-card">
+              <div class="step-number">3</div>
+              <div class="step-platform"><i class="fa-brands fa-instagram"></i></div>
+              <div class="step-content">
+                <h5 class="text-sm font-semibold">Results Showcase</h5>
+                <p class="text-xs text-surface-500">Story + link</p>
+              </div>
+            </div>
+            <div class="step-connector"><i class="fa-solid fa-arrow-right text-surface-300"></i></div>
+            <div class="funnel-step-card highlight">
+              <div class="step-number">4</div>
+              <div class="step-platform"><i class="fa-solid fa-star text-amber-500"></i></div>
+              <div class="step-content">
+                <h5 class="text-sm font-semibold">Secret Recipes</h5>
+                <p class="text-xs text-surface-500">Exclusive on CreatorHub</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLABS -->
+    <section id="page-collabs" class="page">
+      <div class="page-header">
+        <div>
+          <h2 class="text-2xl font-bold">Collab Discovery</h2>
+          <p class="text-surface-500 mt-1">Find creators to grow with through cross-promotion</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+        <div class="stat-card text-center">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-brand-50 flex items-center justify-center mb-3"><i class="fa-solid fa-handshake text-brand-600 text-xl"></i></div>
+          <p class="text-2xl font-bold">12</p>
+          <p class="text-sm text-surface-500">Active Collabs</p>
+        </div>
+        <div class="stat-card text-center">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-50 flex items-center justify-center mb-3"><i class="fa-solid fa-users text-emerald-600 text-xl"></i></div>
+          <p class="text-2xl font-bold">+1,204</p>
+          <p class="text-sm text-surface-500">Fans from Collabs</p>
+        </div>
+        <div class="stat-card text-center">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-purple-50 flex items-center justify-center mb-3"><i class="fa-solid fa-bolt text-purple-600 text-xl"></i></div>
+          <p class="text-2xl font-bold">89%</p>
+          <p class="text-sm text-surface-500">Match Accuracy</p>
+        </div>
+      </div>
+
+      <div class="card mb-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-semibold text-lg">Recommended Matches</h3>
+          <button class="btn-secondary text-sm"><i class="fa-solid fa-sliders mr-2"></i>Filters</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="collab-card">
+            <div class="flex items-start gap-3 mb-3">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-white font-bold">AK</div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2">
+                  <h4 class="font-semibold">Alex Kim</h4>
+                  <i class="fa-solid fa-circle-check text-brand-600 text-xs"></i>
+                </div>
+                <p class="text-xs text-surface-500">Lifestyle & Cooking</p>
+              </div>
+              <span class="match-score">92%</span>
+            </div>
+            <div class="flex items-center gap-4 text-xs text-surface-600 mb-3">
+              <span><i class="fa-solid fa-users mr-1"></i>5.2K fans</span>
+              <span><i class="fa-solid fa-chart-line mr-1"></i>11.3% conv</span>
+              <span class="text-emerald-600"><i class="fa-solid fa-arrow-up mr-1"></i>Growing</span>
+            </div>
+            <div class="mb-3">
+              <p class="text-xs text-surface-500 mb-1">Audience Overlap</p>
+              <div class="progress-bar"><div class="progress-fill bg-brand-500" style="width:34%"></div></div>
+              <p class="text-xs text-surface-500 mt-1">34% overlap - Great for cross-pollination</p>
+            </div>
+            <button class="btn-primary w-full text-sm"><i class="fa-solid fa-paper-plane mr-2"></i>Send Collab Invite</button>
+          </div>
+          <div class="collab-card">
+            <div class="flex items-start gap-3 mb-3">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-400 to-red-500 flex items-center justify-center text-white font-bold">SM</div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2">
+                  <h4 class="font-semibold">Sarah Martinez</h4>
+                  <i class="fa-solid fa-circle-check text-brand-600 text-xs"></i>
+                </div>
+                <p class="text-xs text-surface-500">Fitness & Wellness</p>
+              </div>
+              <span class="match-score">87%</span>
+            </div>
+            <div class="flex items-center gap-4 text-xs text-surface-600 mb-3">
+              <span><i class="fa-solid fa-users mr-1"></i>3.8K fans</span>
+              <span><i class="fa-solid fa-chart-line mr-1"></i>9.7% conv</span>
+              <span class="text-emerald-600"><i class="fa-solid fa-arrow-up mr-1"></i>Growing</span>
+            </div>
+            <div class="mb-3">
+              <p class="text-xs text-surface-500 mb-1">Audience Overlap</p>
+              <div class="progress-bar"><div class="progress-fill bg-brand-500" style="width:22%"></div></div>
+              <p class="text-xs text-surface-500 mt-1">22% overlap - Ideal for new reach</p>
+            </div>
+            <button class="btn-primary w-full text-sm"><i class="fa-solid fa-paper-plane mr-2"></i>Send Collab Invite</button>
+          </div>
+          <div class="collab-card">
+            <div class="flex items-start gap-3 mb-3">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white font-bold">TR</div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2">
+                  <h4 class="font-semibold">Tyler Ross</h4>
+                </div>
+                <p class="text-xs text-surface-500">Travel & Adventure</p>
+              </div>
+              <span class="match-score">81%</span>
+            </div>
+            <div class="flex items-center gap-4 text-xs text-surface-600 mb-3">
+              <span><i class="fa-solid fa-users mr-1"></i>8.1K fans</span>
+              <span><i class="fa-solid fa-chart-line mr-1"></i>7.2% conv</span>
+              <span class="text-amber-600"><i class="fa-solid fa-minus mr-1"></i>Stable</span>
+            </div>
+            <div class="mb-3">
+              <p class="text-xs text-surface-500 mb-1">Audience Overlap</p>
+              <div class="progress-bar"><div class="progress-fill bg-brand-500" style="width:45%"></div></div>
+              <p class="text-xs text-surface-500 mt-1">45% overlap - High shared interest</p>
+            </div>
+            <button class="btn-primary w-full text-sm"><i class="fa-solid fa-paper-plane mr-2"></i>Send Collab Invite</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="font-semibold text-lg mb-4">Shared Content Drops</h3>
+        <p class="text-sm text-surface-500 mb-4">Schedule joint content releases with your collab partners</p>
+        <div class="flex items-center gap-4 p-4 bg-surface-50 rounded-xl border border-surface-200">
+          <div class="flex -space-x-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-purple-500 flex items-center justify-center text-white font-bold text-sm border-2 border-white">JD</div>
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-white font-bold text-sm border-2 border-white">AK</div>
+          </div>
+          <div class="flex-1">
+            <p class="font-medium text-sm">Cooking Collab with Alex Kim</p>
+            <p class="text-xs text-surface-500">Joint recipe series - drops every Friday</p>
+          </div>
+          <span class="badge badge-green">Live</span>
+          <button class="btn-secondary text-sm">Manage</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DROPS -->
+    <section id="page-drops" class="page">
+      <div class="page-header">
+        <div>
+          <h2 class="text-2xl font-bold">Drops & Urgency</h2>
+          <p class="text-surface-500 mt-1">Create FOMO that drives immediate action</p>
+        </div>
+        <button class="btn-primary" onclick="openModal('drop-modal')"><i class="fa-solid fa-plus mr-2"></i>Schedule Drop</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <div class="card bg-gradient-to-br from-brand-600 to-brand-800 text-white">
+          <div class="flex items-center gap-2 mb-3">
+            <i class="fa-solid fa-clock text-brand-200"></i>
+            <span class="text-sm font-medium text-brand-100">Timed Releases</span>
+          </div>
+          <h4 class="font-bold text-lg mb-2">Schedule content to go live at the perfect moment</h4>
+          <p class="text-sm text-brand-100">Build anticipation with countdowns and teasers leading up to the drop.</p>
+        </div>
+        <div class="card bg-gradient-to-br from-purple-600 to-pink-600 text-white">
+          <div class="flex items-center gap-2 mb-3">
+            <i class="fa-solid fa-hourglass-half text-purple-200"></i>
+            <span class="text-sm font-medium text-purple-100">Limited Time</span>
+          </div>
+          <h4 class="font-bold text-lg mb-2">"Only available for 24h" content</h4>
+          <p class="text-sm text-purple-100">Expiring content creates urgency and drives immediate subscriptions.</p>
+        </div>
+        <div class="card bg-gradient-to-br from-amber-500 to-orange-600 text-white">
+          <div class="flex items-center gap-2 mb-3">
+            <i class="fa-solid fa-stopwatch text-amber-200"></i>
+            <span class="text-sm font-medium text-amber-100">Countdown Timers</span>
+          </div>
+          <h4 class="font-bold text-lg mb-2">Live countdowns on your profile</h4>
+          <p class="text-sm text-amber-100">Give fans a visual reason to act now, not later.</p>
+        </div>
+      </div>
+
+      <div class="card mb-6">
+        <h3 class="font-semibold text-lg mb-4">Upcoming Drops</h3>
+        <div class="space-y-4">
+          <div class="drop-card">
+            <div class="flex items-center gap-4">
+              <div class="drop-timer">
+                <div class="timer-display">
+                  <div class="timer-unit"><span class="timer-num" id="days">02</span><span class="timer-label">DAYS</span></div>
+                  <span class="timer-sep">:</span>
+                  <div class="timer-unit"><span class="timer-num" id="hours">14</span><span class="timer-label">HRS</span></div>
+                  <span class="timer-sep">:</span>
+                  <div class="timer-unit"><span class="timer-num" id="minutes">32</span><span class="timer-label">MIN</span></div>
+                  <span class="timer-sep">:</span>
+                  <div class="timer-unit"><span class="timer-num" id="seconds">00</span><span class="timer-label">SEC</span></div>
+                </div>
+              </div>
+              <div class="flex-1">
+                <h4 class="font-semibold">Summer Collection Reveal</h4>
+                <p class="text-sm text-surface-500">12 exclusive photos + behind-the-scenes video</p>
+                <div class="flex items-center gap-3 mt-2 text-xs">
+                  <span class="badge badge-purple">Limited 48h</span>
+                  <span class="text-surface-500"><i class="fa-solid fa-bell mr-1"></i>234 waiting</span>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button class="btn-secondary text-sm">Edit</button>
+                <button class="btn-secondary text-sm text-red-600 border-red-200 hover:bg-red-50">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="drop-card">
+            <div class="flex items-center gap-4">
+              <div class="drop-timer">
+                <div class="timer-display">
+                  <div class="timer-unit"><span class="timer-num">07</span><span class="timer-label">DAYS</span></div>
+                  <span class="timer-sep">:</span>
+                  <div class="timer-unit"><span class="timer-num">00</span><span class="timer-label">HRS</span></div>
+                  <span class="timer-sep">:</span>
+                  <div class="timer-unit"><span class="timer-num">00</span><span class="timer-label">MIN</span></div>
+                  <span class="timer-sep">:</span>
+                  <div class="timer-unit"><span class="timer-num">00</span><span class="timer-label">SEC</span></div>
+                </div>
+              </div>
+              <div class="flex-1">
+                <h4 class="font-semibold">Friday Collab Drop</h4>
+                <p class="text-sm text-surface-500">Joint content with Alex Kim</p>
+                <div class="flex items-center gap-3 mt-2 text-xs">
+                  <span class="badge badge-amber">Limited 24h</span>
+                  <span class="text-surface-500"><i class="fa-solid fa-bell mr-1"></i>89 waiting</span>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button class="btn-secondary text-sm">Edit</button>
+                <button class="btn-secondary text-sm text-red-600 border-red-200 hover:bg-red-50">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="font-semibold text-lg mb-4">Drop Performance</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 bg-surface-50 rounded-xl">
+            <p class="text-sm text-surface-500 mb-1">Avg. Subs per Drop</p>
+            <p class="text-2xl font-bold">47</p>
+            <p class="text-xs text-emerald-600"><i class="fa-solid fa-arrow-up mr-1"></i>vs 12 without urgency</p>
+          </div>
+          <div class="p-4 bg-surface-50 rounded-xl">
+            <p class="text-sm text-surface-500 mb-1">Best Drop Type</p>
+            <p class="text-2xl font-bold">24h Limited</p>
+            <p class="text-xs text-surface-500">3.9x higher conversion</p>
+          </div>
+          <div class="p-4 bg-surface-50 rounded-xl">
+            <p class="text-sm text-surface-500 mb-1">Total Drop Revenue</p>
+            <p class="text-2xl font-bold">$4,230</p>
+            <p class="text-xs text-emerald-600"><i class="fa-solid fa-arrow-up mr-1"></i>+156% vs last month</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modals -->
+  <div id="modal-overlay" class="modal-overlay" onclick="closeModal()"></div>
+  <div id="landing-modal" class="modal">
+    <div class="modal-header">
+      <h3 class="font-semibold text-lg">Create New Landing Page</h3>
+      <button onclick="closeModal()" class="text-surface-400 hover:text-surface-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="space-y-4">
+        <div><label class="label">Page Name</label><input type="text" class="input" placeholder="e.g., TikTok Campaign"></div>
+        <div><label class="label">URL Slug</label><input type="text" class="input" placeholder="e.g., /tiktok-special"></div>
+        <div><label class="label">Template</label>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="template-card active"><i class="fa-solid fa-fire text-brand-600 mb-1"></i><p class="text-xs font-medium">High Convert</p></div>
+            <div class="template-card"><i class="fa-solid fa-image text-purple-600 mb-1"></i><p class="text-xs font-medium">Portfolio</p></div>
+            <div class="template-card"><i class="fa-solid fa-video text-pink-600 mb-1"></i><p class="text-xs font-medium">Video Focus</p></div>
+            <div class="template-card"><i class="fa-solid fa-pen text-emerald-600 mb-1"></i><p class="text-xs font-medium">Minimal</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" onclick="closeModal()">Create Page</button>
+    </div>
+  </div>
+
+  <div id="funnel-modal" class="modal">
+    <div class="modal-header">
+      <h3 class="font-semibold text-lg">Create New Funnel</h3>
+      <button onclick="closeModal()" class="text-surface-400 hover:text-surface-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="space-y-4">
+        <div><label class="label">Funnel Name</label><input type="text" class="input" placeholder="e.g., Summer Launch Funnel"></div>
+        <div><label class="label">Goal</label>
+          <select class="input"><option>Drive Subscriptions</option><option>Promote a Drop</option><option>Cross-promote Collab</option></select>
+        </div>
+        <div><label class="label">Steps</label>
+          <p class="text-xs text-surface-500 mb-2">Add platforms in order. The last step should be your exclusive content.</p>
+          <div class="space-y-2" id="funnel-steps">
+            <div class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center text-xs font-bold">1</span><select class="input flex-1"><option>TikTok</option><option>Instagram</option><option>YouTube</option><option>X / Twitter</option></select><input type="text" class="input flex-1" placeholder="Step title"></div>
+            <div class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center text-xs font-bold">2</span><select class="input flex-1"><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>X / Twitter</option></select><input type="text" class="input flex-1" placeholder="Step title"></div>
+            <div class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold">3</span><span class="input flex-1 bg-amber-50 border-amber-200 text-amber-800 text-sm">Exclusive Content (CreatorHub)</span></div>
+          </div>
+          <button class="text-sm text-brand-600 font-medium mt-2 hover:underline"><i class="fa-solid fa-plus mr-1"></i>Add Step</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" onclick="closeModal()">Create Funnel</button>
+    </div>
+  </div>
+
+  <div id="drop-modal" class="modal">
+    <div class="modal-header">
+      <h3 class="font-semibold text-lg">Schedule a Drop</h3>
+      <button onclick="closeModal()" class="text-surface-400 hover:text-surface-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="space-y-4">
+        <div><label class="label">Drop Title</label><input type="text" class="input" placeholder="e.g., Exclusive Summer Set"></div>
+        <div class="grid grid-cols-2 gap-4">
+          <div><label class="label">Drop Date</label><input type="date" class="input"></div>
+          <div><label class="label">Drop Time</label><input type="time" class="input"></div>
+        </div>
+        <div><label class="label">Availability</label>
+          <div class="flex gap-2">
+            <button class="filter-btn active">24 hours</button>
+            <button class="filter-btn">48 hours</button>
+            <button class="filter-btn">72 hours</button>
+            <button class="filter-btn">Permanent</button>
+          </div>
+        </div>
+        <div><label class="label">Content</label>
+          <div class="p-4 border-2 border-dashed border-surface-300 rounded-xl text-center text-surface-400 cursor-pointer hover:border-brand-400 transition-colors">
+            <i class="fa-solid fa-cloud-arrow-up text-2xl mb-2"></i>
+            <p class="text-sm">Drag & drop or click to select content</p>
+          </div>
+        </div>
+        <label class="toggle-label"><input type="checkbox" checked> Show countdown timer on profile</label>
+        <label class="toggle-label"><input type="checkbox" checked> Send notification to fans</label>
+        <label class="toggle-label"><input type="checkbox"> Enable waitlist</label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" onclick="closeModal()">Schedule Drop</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
