@@ -479,130 +479,204 @@
       <div class="page-header">
         <div>
           <h2 class="text-2xl font-bold">Social Posting Toolkit</h2>
-          <p class="text-surface-500 mt-1">Create viral content that converts in minutes</p>
+          <p class="text-surface-500 mt-1">Convert your videos into TikTok-ready clips</p>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-        <div class="card hover:shadow-lg transition-shadow cursor-pointer group">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-12 h-12 rounded-2xl bg-surface-900 flex items-center justify-center"><i class="fa-brands fa-tiktok text-white text-xl"></i></div>
-            <div>
-              <h4 class="font-semibold">TikTok Creator</h4>
-              <p class="text-xs text-surface-500">9:16 format, 15-60s</p>
+      <!-- Step indicator -->
+      <div class="flex items-center gap-2 mb-6">
+        <div class="clip-step active" data-step="1"><span class="clip-step-num">1</span> Upload</div>
+        <div class="clip-step-line"></div>
+        <div class="clip-step" data-step="2"><span class="clip-step-num">2</span> Trim & Crop</div>
+        <div class="clip-step-line"></div>
+        <div class="clip-step" data-step="3"><span class="clip-step-num">3</span> Customize</div>
+        <div class="clip-step-line"></div>
+        <div class="clip-step" data-step="4"><span class="clip-step-num">4</span> Export</div>
+      </div>
+
+      <!-- Step 1: Upload -->
+      <div id="clip-step-1" class="clip-panel">
+        <div class="card">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+            <div class="text-center p-4 bg-surface-50 rounded-xl cursor-pointer hover:bg-brand-50 hover:border-brand-200 border border-surface-200 transition-colors" onclick="document.getElementById('clip-upload').click()">
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-surface-900 flex items-center justify-center mb-3"><i class="fa-brands fa-tiktok text-white text-xl"></i></div>
+              <h4 class="font-semibold text-sm">TikTok</h4>
+              <p class="text-xs text-surface-500 mt-1">9:16, 15-60s</p>
+            </div>
+            <div class="text-center p-4 bg-surface-50 rounded-xl cursor-pointer hover:bg-brand-50 hover:border-brand-200 border border-surface-200 transition-colors" onclick="document.getElementById('clip-upload').click()">
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-purple-600 to-pink-500 flex items-center justify-center mb-3"><i class="fa-brands fa-instagram text-white text-xl"></i></div>
+              <h4 class="font-semibold text-sm">Instagram Reels</h4>
+              <p class="text-xs text-surface-500 mt-1">9:16, 15-90s</p>
+            </div>
+            <div class="text-center p-4 bg-surface-50 rounded-xl cursor-pointer hover:bg-brand-50 hover:border-brand-200 border border-surface-200 transition-colors" onclick="document.getElementById('clip-upload').click()">
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-red-600 flex items-center justify-center mb-3"><i class="fa-brands fa-youtube text-white text-xl"></i></div>
+              <h4 class="font-semibold text-sm">YouTube Shorts</h4>
+              <p class="text-xs text-surface-500 mt-1">9:16, up to 60s</p>
             </div>
           </div>
-          <p class="text-sm text-surface-600 mb-4">Turn your content into TikTok-ready clips with hooks, captions, and trending audio suggestions.</p>
-          <button class="btn-primary w-full group-hover:bg-brand-700"><i class="fa-solid fa-plus mr-2"></i>Create TikTok</button>
-        </div>
-        <div class="card hover:shadow-lg transition-shadow cursor-pointer group">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-600 to-pink-500 flex items-center justify-center"><i class="fa-brands fa-instagram text-white text-xl"></i></div>
-            <div>
-              <h4 class="font-semibold">Instagram Reels</h4>
-              <p class="text-xs text-surface-500">9:16 format, 15-90s</p>
-            </div>
+          <div id="clip-dropzone" class="border-2 border-dashed border-surface-300 rounded-2xl p-12 text-center cursor-pointer hover:border-brand-400 hover:bg-brand-50/30 transition-colors">
+            <input type="file" id="clip-upload" accept="video/*" class="hidden" onchange="clipEditor.handleUpload(this.files[0])">
+            <i class="fa-solid fa-cloud-arrow-up text-4xl text-surface-300 mb-4"></i>
+            <h3 class="font-semibold text-lg text-surface-700">Drop your video here</h3>
+            <p class="text-sm text-surface-500 mt-2">or click to browse - MP4, MOV, WebM supported</p>
+            <p class="text-xs text-surface-400 mt-1">Max 500MB</p>
           </div>
-          <p class="text-sm text-surface-600 mb-4">Optimized for Instagram's algorithm with hashtag suggestions and engagement hooks.</p>
-          <button class="btn-primary w-full group-hover:bg-brand-700"><i class="fa-solid fa-plus mr-2"></i>Create Reel</button>
-        </div>
-        <div class="card hover:shadow-lg transition-shadow cursor-pointer group">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-12 h-12 rounded-2xl bg-red-600 flex items-center justify-center"><i class="fa-brands fa-youtube text-white text-xl"></i></div>
-            <div>
-              <h4 class="font-semibold">YouTube Shorts</h4>
-              <p class="text-xs text-surface-500">9:16 format, up to 60s</p>
-            </div>
-          </div>
-          <p class="text-sm text-surface-600 mb-4">Create Shorts with end screens that drive to your profile link.</p>
-          <button class="btn-primary w-full group-hover:bg-brand-700"><i class="fa-solid fa-plus mr-2"></i>Create Short</button>
         </div>
       </div>
 
-      <div class="card mb-6">
-        <h3 class="font-semibold text-lg mb-4">Content Creator Studio</h3>
+      <!-- Step 2: Trim & Crop -->
+      <div id="clip-step-2" class="clip-panel hidden">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div>
+          <div class="card">
+            <h3 class="font-semibold mb-4">Source Video</h3>
+            <div class="bg-black rounded-xl overflow-hidden mb-4">
+              <video id="clip-source-video" class="w-full" style="max-height:360px;object-fit:contain"></video>
+            </div>
             <div class="space-y-4">
               <div>
-                <label class="label">Select Source Content</label>
-                <select class="input">
-                  <option>Summer vlog part 3 (Video, 4:23)</option>
-                  <option>Beach photoshoot (12 photos)</option>
-                  <option>Cooking tutorial (Video, 12:05)</option>
-                  <option>Behind the scenes (Video, 2:31)</option>
-                </select>
-              </div>
-              <div>
-                <label class="label">Platform</label>
-                <div class="flex gap-2">
-                  <button class="platform-btn active"><i class="fa-brands fa-tiktok mr-1"></i>TikTok</button>
-                  <button class="platform-btn"><i class="fa-brands fa-instagram mr-1"></i>IG Reels</button>
-                  <button class="platform-btn"><i class="fa-brands fa-youtube mr-1"></i>Shorts</button>
-                  <button class="platform-btn"><i class="fa-brands fa-x-twitter mr-1"></i>X</button>
+                <div class="flex items-center justify-between mb-2">
+                  <label class="label mb-0">Clip Range</label>
+                  <span class="text-xs text-surface-500" id="clip-range-display">0:00 - 0:15 (15s)</span>
                 </div>
-              </div>
-              <div>
-                <label class="label">Template</label>
-                <div class="grid grid-cols-2 gap-2">
-                  <div class="template-card active">
-                    <i class="fa-solid fa-bolt text-brand-600 mb-1"></i>
-                    <p class="text-xs font-medium">Hook & Tease</p>
-                    <p class="text-xs text-surface-500">Best for curiosity</p>
-                  </div>
-                  <div class="template-card">
-                    <i class="fa-solid fa-masks-theater text-purple-600 mb-1"></i>
-                    <p class="text-xs font-medium">Before & After</p>
-                    <p class="text-xs text-surface-500">Best for reveals</p>
-                  </div>
-                  <div class="template-card">
-                    <i class="fa-solid fa-list-ol text-emerald-600 mb-1"></i>
-                    <p class="text-xs font-medium">Listicle</p>
-                    <p class="text-xs text-surface-500">Best for tips</p>
-                  </div>
-                  <div class="template-card">
-                    <i class="fa-solid fa-comment-dots text-pink-600 mb-1"></i>
-                    <p class="text-xs font-medium">Storytelling</p>
-                    <p class="text-xs text-surface-500">Best for engagement</p>
-                  </div>
-                </div>
-              </div>
-              <div>
-                <label class="label">AI-Generated Hook</label>
-                <div class="p-3 bg-surface-50 rounded-xl border border-surface-200 text-sm">
-                  <p class="italic text-surface-700">"Nobody talks about this part of being a creator..."</p>
-                  <div class="flex gap-2 mt-2">
-                    <button class="text-xs text-brand-600 font-medium hover:underline"><i class="fa-solid fa-rotate mr-1"></i>Regenerate</button>
-                    <button class="text-xs text-brand-600 font-medium hover:underline"><i class="fa-solid fa-copy mr-1"></i>Copy</button>
-                  </div>
+                <div class="range-track" id="clip-range-track">
+                  <div class="range-fill" id="clip-range-fill"></div>
+                  <input type="range" id="clip-start" min="0" max="100" value="0" step="0.1" class="range-input" oninput="clipEditor.updateRange()">
+                  <input type="range" id="clip-end" min="0" max="100" value="25" step="0.1" class="range-input" oninput="clipEditor.updateRange()">
                 </div>
               </div>
               <div class="flex items-center gap-3">
-                <label class="toggle-label"><input type="checkbox" checked> Auto subtitles</label>
-                <label class="toggle-label"><input type="checkbox" checked> Watermark</label>
-                <label class="toggle-label"><input type="checkbox"> Branding overlay</label>
+                <button class="btn-secondary text-sm" onclick="clipEditor.playPreview()"><i class="fa-solid fa-play mr-1"></i>Play Selection</button>
+                <button class="btn-secondary text-sm" onclick="clipEditor.seekStart()"><i class="fa-solid fa-backward-step mr-1"></i>Go to Start</button>
+                <span class="text-xs text-surface-500">Duration: <strong id="clip-src-duration">0:00</strong></span>
+              </div>
+              <div>
+                <label class="label">Crop Position</label>
+                <p class="text-xs text-surface-500 mb-2">Drag the crop box on the preview to position the 9:16 frame</p>
+                <div class="flex gap-2">
+                  <button class="filter-btn active" onclick="clipEditor.setCropPreset('center', this)">Center</button>
+                  <button class="filter-btn" onclick="clipEditor.setCropPreset('left', this)">Left</button>
+                  <button class="filter-btn" onclick="clipEditor.setCropPreset('right', this)">Right</button>
+                  <button class="filter-btn" onclick="clipEditor.setCropPreset('auto', this)">Auto-detect</button>
+                </div>
               </div>
             </div>
           </div>
-          <div>
+          <div class="card flex flex-col items-center">
+            <h3 class="font-semibold mb-4 self-start">9:16 Preview</h3>
             <div class="phone-preview">
               <div class="phone-frame">
                 <div class="phone-notch"></div>
-                <div class="phone-screen bg-gradient-to-br from-surface-800 to-surface-900 flex items-center justify-center">
-                  <div class="text-center text-white/60">
-                    <i class="fa-solid fa-play-circle text-5xl mb-3"></i>
-                    <p class="text-sm">Preview will appear here</p>
-                    <p class="text-xs mt-1">Select content to get started</p>
-                  </div>
-                </div>
-                <div class="phone-bottom">
-                  <div class="flex justify-between items-center px-4">
-                    <button class="btn-sm bg-white text-surface-900"><i class="fa-solid fa-download mr-1"></i>Export</button>
-                    <button class="btn-sm bg-brand-600 text-white"><i class="fa-solid fa-share mr-1"></i>Post</button>
-                  </div>
+                <div class="phone-screen bg-black flex items-center justify-center overflow-hidden" style="position:relative">
+                  <canvas id="clip-preview-canvas" width="360" height="640" style="width:100%;height:100%"></canvas>
                 </div>
               </div>
             </div>
+            <div class="flex gap-3 mt-4">
+              <button class="btn-secondary" onclick="clipEditor.goToStep(1)"><i class="fa-solid fa-arrow-left mr-1"></i>Back</button>
+              <button class="btn-primary" onclick="clipEditor.goToStep(3)">Customize <i class="fa-solid fa-arrow-right ml-1"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Customize -->
+      <div id="clip-step-3" class="clip-panel hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="card">
+            <h3 class="font-semibold mb-4">Add Overlays</h3>
+            <div class="space-y-4">
+              <div>
+                <label class="label">Hook Text (top of video)</label>
+                <input type="text" id="clip-hook-text" class="input" placeholder="e.g., Nobody talks about this..." oninput="clipEditor.updateOverlays()">
+              </div>
+              <div>
+                <label class="label">Caption / Subtitle Text</label>
+                <textarea id="clip-caption-text" class="input" rows="2" placeholder="Text shown at the bottom of the clip" oninput="clipEditor.updateOverlays()"></textarea>
+              </div>
+              <div>
+                <label class="label">Watermark</label>
+                <div class="flex items-center gap-3">
+                  <input type="text" id="clip-watermark" class="input" placeholder="@yourhandle" oninput="clipEditor.updateOverlays()">
+                  <select id="clip-watermark-pos" class="input w-auto" onchange="clipEditor.updateOverlays()">
+                    <option value="bottom-right">Bottom Right</option>
+                    <option value="bottom-left">Bottom Left</option>
+                    <option value="top-right">Top Right</option>
+                    <option value="top-left">Top Left</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="label">CTA Banner</label>
+                <input type="text" id="clip-cta" class="input" placeholder="e.g., Link in bio for exclusive content" oninput="clipEditor.updateOverlays()">
+              </div>
+              <div>
+                <label class="label">Text Style</label>
+                <div class="flex gap-2">
+                  <button class="filter-btn active" onclick="clipEditor.setTextStyle('bold', this)">Bold White</button>
+                  <button class="filter-btn" onclick="clipEditor.setTextStyle('outline', this)">Outlined</button>
+                  <button class="filter-btn" onclick="clipEditor.setTextStyle('shadow', this)">Drop Shadow</button>
+                  <button class="filter-btn" onclick="clipEditor.setTextStyle('box', this)">Black Box</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card flex flex-col items-center">
+            <h3 class="font-semibold mb-4 self-start">Preview with Overlays</h3>
+            <div class="phone-preview">
+              <div class="phone-frame">
+                <div class="phone-notch"></div>
+                <div class="phone-screen bg-black flex items-center justify-center overflow-hidden">
+                  <canvas id="clip-final-canvas" width="360" height="640" style="width:100%;height:100%"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="flex gap-3 mt-4">
+              <button class="btn-secondary" onclick="clipEditor.goToStep(2)"><i class="fa-solid fa-arrow-left mr-1"></i>Back</button>
+              <button class="btn-primary" onclick="clipEditor.goToStep(4)">Export <i class="fa-solid fa-arrow-right ml-1"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Export -->
+      <div id="clip-step-4" class="clip-panel hidden">
+        <div class="card max-w-2xl mx-auto text-center">
+          <div id="export-ready" class="hidden">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-50 flex items-center justify-center mb-4"><i class="fa-solid fa-circle-check text-emerald-600 text-3xl"></i></div>
+            <h3 class="font-bold text-xl mb-2">Your clip is ready!</h3>
+            <p class="text-sm text-surface-500 mb-6">Download and post to your favorite platform</p>
+            <div class="flex items-center justify-center gap-3 mb-6">
+              <button class="btn-primary text-lg px-8 py-3" onclick="clipEditor.downloadClip()"><i class="fa-solid fa-download mr-2"></i>Download MP4</button>
+            </div>
+            <div class="grid grid-cols-3 gap-3 max-w-sm mx-auto">
+              <div class="p-3 bg-surface-50 rounded-xl text-center">
+                <p class="text-xs text-surface-500">Duration</p>
+                <p class="font-bold" id="export-duration">--</p>
+              </div>
+              <div class="p-3 bg-surface-50 rounded-xl text-center">
+                <p class="text-xs text-surface-500">Resolution</p>
+                <p class="font-bold">1080x1920</p>
+              </div>
+              <div class="p-3 bg-surface-50 rounded-xl text-center">
+                <p class="text-xs text-surface-500">Format</p>
+                <p class="font-bold">MP4</p>
+              </div>
+            </div>
+          </div>
+          <div id="export-processing">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-50 flex items-center justify-center mb-4">
+              <i class="fa-solid fa-gear fa-spin text-brand-600 text-3xl"></i>
+            </div>
+            <h3 class="font-bold text-xl mb-2">Processing your clip...</h3>
+            <p class="text-sm text-surface-500 mb-4">Trimming, cropping, and adding overlays</p>
+            <div class="w-full max-w-xs mx-auto">
+              <div class="progress-bar h-3 rounded-full"><div id="export-progress" class="progress-fill bg-brand-500 h-3 rounded-full transition-all" style="width:0%"></div></div>
+              <p class="text-sm font-medium mt-2" id="export-percent">0%</p>
+            </div>
+          </div>
+          <div class="flex justify-center gap-3 mt-6">
+            <button class="btn-secondary" onclick="clipEditor.goToStep(3)"><i class="fa-solid fa-arrow-left mr-1"></i>Back</button>
+            <button class="btn-secondary" onclick="clipEditor.reset()"><i class="fa-solid fa-plus mr-1"></i>Create Another</button>
           </div>
         </div>
       </div>
@@ -1271,6 +1345,7 @@
     </div>
   </div>
 
+  <script src="clip-editor.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
