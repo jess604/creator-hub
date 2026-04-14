@@ -19,6 +19,7 @@
     }
   </script>
   <link rel="stylesheet" href="styles.css">
+  <script src="fanvue-api.js"></script>
 </head>
 <body class="bg-surface-50 text-surface-900 antialiased">
 
@@ -62,11 +63,24 @@
       </a>
     </nav>
     <div class="mt-auto p-4 border-t border-surface-200">
+      <!-- Fanvue connection status -->
+      <div id="fanvue-disconnected" class="mb-3 px-3">
+        <button onclick="FanvueAPI.connect()" class="w-full flex items-center justify-center gap-2 px-3 py-2.5 bg-gradient-to-r from-brand-600 to-purple-600 text-white rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity">
+          <i class="fa-solid fa-plug"></i> Connect Fanvue
+        </button>
+        <p class="text-xs text-surface-400 text-center mt-1.5">Link your account for real data</p>
+      </div>
+      <div id="fanvue-connected" class="mb-3 px-3 hidden">
+        <div class="flex items-center justify-between px-2 py-1.5 bg-emerald-50 rounded-lg">
+          <span class="text-xs text-emerald-700 font-medium"><i class="fa-solid fa-circle-check mr-1"></i>Fanvue Connected</span>
+          <button onclick="FanvueAPI.disconnect()" class="text-xs text-surface-400 hover:text-red-500" title="Disconnect"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
       <div class="flex items-center gap-3 px-3 py-2">
-        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-pink-400 to-purple-500 flex items-center justify-center text-white font-bold text-sm">JD</div>
+        <div id="sidebar-avatar" class="w-9 h-9 rounded-full bg-gradient-to-br from-pink-400 to-purple-500 flex items-center justify-center text-white font-bold text-sm">JD</div>
         <div>
-          <p class="text-sm font-medium">Jane Doe</p>
-          <p class="text-xs text-surface-500">Pro Creator</p>
+          <p class="text-sm font-medium" id="sidebar-name">Jane Doe</p>
+          <p class="text-xs text-surface-500" id="sidebar-role">Pro Creator</p>
         </div>
       </div>
     </div>
@@ -92,9 +106,30 @@
 
     <!-- DASHBOARD -->
     <section id="page-dashboard" class="page active">
+      <!-- Connect banner (shown when not connected) -->
+      <div id="connect-banner" class="mb-6 p-5 bg-gradient-to-r from-brand-600 via-purple-600 to-pink-500 rounded-2xl text-white hidden">
+        <div class="flex items-center justify-between flex-wrap gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur"><i class="fa-solid fa-plug text-xl"></i></div>
+            <div>
+              <h3 class="font-bold text-lg">Connect your Fanvue account</h3>
+              <p class="text-white/80 text-sm">Pull in real fans, revenue, posts, and analytics from your Fanvue profile</p>
+            </div>
+          </div>
+          <button onclick="FanvueAPI.connect()" class="px-6 py-3 bg-white text-brand-700 rounded-xl font-bold text-sm hover:bg-white/90 transition-colors flex items-center gap-2">
+            <i class="fa-solid fa-arrow-right-to-bracket"></i> Connect Now
+          </button>
+        </div>
+      </div>
+      <!-- Live data indicator (shown when connected) -->
+      <div id="live-data-badge" class="mb-4 hidden">
+        <span class="inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-50 text-emerald-700 rounded-full text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live Fanvue Data
+        </span>
+      </div>
       <div class="page-header">
         <div>
-          <h2 class="text-2xl font-bold">Welcome back, Jane</h2>
+          <h2 class="text-2xl font-bold">Welcome back, <span id="dash-name">Jane</span></h2>
           <p class="text-surface-500 mt-1">Here's how your content is performing</p>
         </div>
         <button class="btn-primary"><i class="fa-solid fa-plus mr-2"></i>Create New</button>
@@ -106,32 +141,32 @@
             <span class="text-surface-500 text-sm font-medium">Total Fans</span>
             <div class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center"><i class="fa-solid fa-users text-brand-600"></i></div>
           </div>
-          <p class="text-3xl font-bold">2,847</p>
-          <p class="text-sm text-emerald-600 mt-1"><i class="fa-solid fa-arrow-up text-xs"></i> +12.5% this month</p>
+          <p class="text-3xl font-bold" id="stat-fans">2,847</p>
+          <p class="text-sm text-emerald-600 mt-1" id="stat-fans-change"><i class="fa-solid fa-arrow-up text-xs"></i> +12.5% this month</p>
         </div>
         <div class="stat-card">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-surface-500 text-sm font-medium">Conversion Rate</span>
+            <span class="text-surface-500 text-sm font-medium">Subscribers</span>
             <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center"><i class="fa-solid fa-arrow-trend-up text-emerald-600"></i></div>
           </div>
-          <p class="text-3xl font-bold">8.3%</p>
-          <p class="text-sm text-emerald-600 mt-1"><i class="fa-solid fa-arrow-up text-xs"></i> +2.1% this month</p>
+          <p class="text-3xl font-bold" id="stat-subs">--</p>
+          <p class="text-sm text-surface-500 mt-1" id="stat-subs-change">Paid subscribers</p>
         </div>
         <div class="stat-card">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-surface-500 text-sm font-medium">Link Clicks</span>
-            <div class="w-10 h-10 rounded-xl bg-purple-50 flex items-center justify-center"><i class="fa-solid fa-arrow-pointer text-purple-600"></i></div>
+            <span class="text-surface-500 text-sm font-medium">Total Posts</span>
+            <div class="w-10 h-10 rounded-xl bg-purple-50 flex items-center justify-center"><i class="fa-solid fa-images text-purple-600"></i></div>
           </div>
-          <p class="text-3xl font-bold">34.2K</p>
-          <p class="text-sm text-emerald-600 mt-1"><i class="fa-solid fa-arrow-up text-xs"></i> +8.7% this month</p>
+          <p class="text-3xl font-bold" id="stat-posts">--</p>
+          <p class="text-sm text-surface-500 mt-1" id="stat-posts-change">Content published</p>
         </div>
         <div class="stat-card">
           <div class="flex items-center justify-between mb-3">
             <span class="text-surface-500 text-sm font-medium">Revenue</span>
             <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center"><i class="fa-solid fa-dollar-sign text-amber-600"></i></div>
           </div>
-          <p class="text-3xl font-bold">$14,290</p>
-          <p class="text-sm text-emerald-600 mt-1"><i class="fa-solid fa-arrow-up text-xs"></i> +18.3% this month</p>
+          <p class="text-3xl font-bold" id="stat-revenue">--</p>
+          <p class="text-sm text-surface-500 mt-1" id="stat-revenue-change">Earnings</p>
         </div>
       </div>
 

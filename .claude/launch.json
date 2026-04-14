@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "creator-hub",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "/Users/jessicaparkes/Downloads/creator-hub", "-l", "3456"],
+      "port": 3456
+    }
+  ]
+}
